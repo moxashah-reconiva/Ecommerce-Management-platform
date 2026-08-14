@@ -1,0 +1,68 @@
+<div class="space-y-5">
+  <div class="flex items-center justify-between gap-3">
+    <h1 class="text-xl font-semibold text-slate-900">Order details</h1>
+    <a routerLink="/admin/orders" class="text-sm font-medium text-slate-700 hover:text-brand-800">Back</a>
+  </div>
+
+  @if (loading()) {
+    <app-loader />
+  } @else if (!item()) {
+    <p class="text-sm font-medium text-slate-700">Order not found.</p>
+  } @else {
+    <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <article class="rounded-lg border border-slate-200 bg-white p-5">
+        <h2 class="mb-3 text-base font-semibold text-slate-900">Customer</h2>
+        <p class="text-sm font-medium text-slate-700">{{ item()!.customer }}</p>
+        <p class="text-sm font-medium text-slate-500">{{ item()!.email }}</p>
+        <p class="text-sm font-medium text-slate-700">{{ item()!.phone }}</p>
+        <p class="text-sm font-medium text-slate-700">{{ item()!.address }}</p>
+      </article>
+      <article class="rounded-lg border border-slate-200 bg-white p-5">
+        <h2 class="mb-3 text-base font-semibold text-slate-900">Status</h2>
+        <app-status-badge [status]="item()!.status" />
+        <div class="mt-4 flex flex-wrap gap-2">
+          @if (next()) {
+            <button type="button" class="btn-primary" (click)="advance()">
+              Move to {{ next() }}
+            </button>
+          }
+          @if (item()!.status !== 'Cancelled' && item()!.status !== 'Delivered') {
+            <button type="button" class="btn-outline" (click)="cancel()">
+              Cancel
+            </button>
+          }
+        </div>
+      </article>
+    </div>
+
+    <article class="rounded-lg border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-900">{{ item()!.id }}</h2>
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-200">
+            <th class="px-3 py-2 text-sm font-medium text-slate-500">Product</th>
+            <th class="px-3 py-2 text-sm font-medium text-slate-500">Qty</th>
+            <th class="px-3 py-2 text-sm font-medium text-slate-500">Price</th>
+            <th class="px-3 py-2 text-sm font-medium text-slate-500">Discount</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (line of item()!.products; track line.name) {
+            <tr class="border-b border-slate-200 last:border-b-0">
+              <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ line.name }}</td>
+              <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ line.qty }}</td>
+              <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ rupee(line.price) }}</td>
+              <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ line.discount }}%</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <div class="mt-4 space-y-1">
+        <p class="text-sm font-medium text-slate-700">Subtotal {{ rupee(item()!.amount - item()!.shipping - item()!.tax) }}</p>
+        <p class="text-sm font-medium text-slate-700">Shipping {{ rupee(item()!.shipping) }}</p>
+        <p class="text-sm font-medium text-slate-700">Tax {{ rupee(item()!.tax) }}</p>
+        <p class="text-sm font-medium text-slate-700">Total {{ rupee(item()!.amount) }}</p>
+      </div>
+    </article>
+  }
+</div>

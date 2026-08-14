@@ -1,0 +1,20 @@
+<div
+  class="flex items-center justify-center gap-2"
+  [class.absolute]="overlay()"
+  [class.inset-0]="overlay()"
+  [class.z-10]="overlay()"
+  [class.bg-white/70]="overlay()"
+  role="status"
+  [attr.aria-label]="label()"
+>
+  <span
+    class="inline-block animate-spin rounded-full border-2 border-slate-200 border-t-brand-600"
+    [class.h-4]="size() === 'sm'"
+    [class.w-4]="size() === 'sm'"
+    [class.h-6]="size() === 'md'"
+    [class.w-6]="size() === 'md'"
+  ></span>
+  @if (label()) {
+    <span class="text-sm font-medium text-slate-600">{{ label() }}</span>
+  }
+</div>

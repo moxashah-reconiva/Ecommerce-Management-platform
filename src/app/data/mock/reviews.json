@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "customer": "Neha Chauhan",
+    "product": "Canvas Weekender",
+    "rating": 5,
+    "review": "Strong build and the leather straps feel premium.",
+    "date": "2026-08-12",
+    "status": "Approved"
+  },
+  {
+    "id": 2,
+    "customer": "Lakshmi Das",
+    "product": "Studio Desk Lamp",
+    "rating": 4,
+    "review": "Warm light, easy to angle. Packaging was neat.",
+    "date": "2026-08-11",
+    "status": "Approved"
+  },
+  {
+    "id": 3,
+    "customer": "Arjun Mehta",
+    "product": "Walnut Serving Board",
+    "rating": 5,
+    "review": "Beautiful grain. Exactly as shown.",
+    "date": "2026-08-10",
+    "status": "Pending"
+  },
+  {
+    "id": 4,
+    "customer": "Riya Sen",
+    "product": "Nordic Ceramic Mug",
+    "rating": 3,
+    "review": "Nice finish but a little smaller than expected.",
+    "date": "2026-08-09",
+    "status": "Hidden"
+  },
+  {
+    "id": 5,
+    "customer": "Priya Nair",
+    "product": "Linen Desk Organizer",
+    "rating": 4,
+    "review": "Soft linen and holds more than it looks.",
+    "date": "2026-08-08",
+    "status": "Approved"
+  }
+]

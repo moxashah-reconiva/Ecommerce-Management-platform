@@ -1,0 +1,223 @@
+<header class="sticky top-0 z-30 h-16 w-full border-b border-slate-200 bg-white">
+  <div class="flex h-full items-center gap-3 px-4 lg:px-6">
+    <button
+      type="button"
+      class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 lg:hidden"
+      aria-label="Open menu"
+      (click)="menuToggle.emit()"
+    >
+      <svg lucideMenu [size]="20"></svg>
+    </button>
+
+    <div class="hidden min-w-0 flex-1 md:block">
+      <label class="relative block max-w-md">
+        <span class="sr-only">Search</span>
+        <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
+          <svg lucideSearch [size]="16"></svg>
+        </span>
+        <input
+          type="search"
+          placeholder="Search"
+          class="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400 focus:border-brand-400 focus:bg-white"
+        />
+      </label>
+    </div>
+
+    <div class="ml-auto flex items-center gap-1">
+
+  <!-- Notifications -->
+  <div class="relative">
+
+    <button
+      type="button"
+      class="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+      aria-label="Notifications"
+      (click)="toggleNotifications()"
+    >
+      <svg lucideBell [size]="18"></svg>
+
+      @if (notices.unreadCount()) {
+        <span
+          class="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white"
+        ></span>
+      }
+    </button>
+
+    @if (notificationsOpen()) {
+
+      <!-- Notification backdrop -->
+      <button
+        type="button"
+        class="fixed inset-0 z-10 cursor-default"
+        aria-label="Close notifications"
+        (click)="closeMenus()"
+      ></button>
+
+      <!-- Notification dropdown -->
+      <div
+        class="absolute right-0 z-20 mt-2 w-72 overflow-hidden rounded-lg border border-slate-200 bg-white"
+      >
+
+        <!-- Header -->
+        <div class="flex items-center justify-between px-3 py-2.5">
+
+          <div class="flex items-center gap-2">
+
+            <button type="button" class="text-sm font-medium text-slate-800" (click)="goNotifications()">
+              Notifications
+            </button>
+
+            @if (notices.unreadCount()) {
+              <span
+                class="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 text-sm font-medium text-white"
+              >
+                {{ notices.unreadCount() }}
+              </span>
+            }
+
+          </div>
+
+          @if (notices.unreadCount()) {
+            <button
+              type="button"
+              class="inline-flex items-center gap-0.5 text-sm font-medium text-slate-800"
+              (click)="markAllRead()"
+            >
+              Mark all read
+              <span class="relative ml-0.5 inline-block h-3.5 w-4 text-brand-600">
+                <svg lucideCheck class="absolute left-0 top-0" [size]="14"></svg>
+                <svg lucideCheck class="absolute left-1.5 top-0" [size]="14"></svg>
+              </span>
+            </button>
+          }
+
+        </div>
+
+        <!-- Notification list -->
+        <div
+          class="max-h-64 overflow-y-auto border-t border-slate-200"
+        >
+
+          @if (!notices.items().length) {
+            <p class="px-3 py-6 text-center text-sm font-medium text-slate-500">No notifications.</p>
+          }
+
+          @for (item of notices.items(); track item.id) {
+            <button
+              type="button"
+              class="flex w-full gap-2.5 px-3 py-2.5 text-left"
+              (click)="openNotice(item.link, item.id)"
+            >
+              <span
+                class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700"
+              >
+                <svg [lucideIcon]="iconFor(item.kind)" [size]="14"></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-medium text-slate-800">{{ item.title }}</p>
+                <p class="truncate text-sm text-slate-500">{{ item.detail }}</p>
+                <p class="mt-0.5 text-sm text-slate-400">{{ item.time }}</p>
+              </div>
+              @if (item.unread) {
+                <span class="mt-1 shrink-0 text-brand-600">
+                  <svg lucideCheck [size]="14"></svg>
+                </span>
+              }
+            </button>
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- Profile -->
+  <div class="relative">
+
+    <button
+      type="button"
+      class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-xs font-bold tracking-[-0.04em] text-white transition-colors hover:bg-brand-700"
+      aria-label="Open profile menu"
+      (click)="toggleProfile()"
+    >
+      {{ initials() }}
+    </button>
+
+    @if (profileOpen()) {
+
+      <!-- Profile backdrop -->
+      <button
+        type="button"
+        class="fixed inset-0 z-10 cursor-default"
+        aria-label="Close profile menu"
+        (click)="closeMenus()"
+      ></button>
+
+      <!-- Profile dropdown -->
+      <div
+        class="absolute right-0 z-20 mt-2 w-64 overflow-hidden rounded-lg border border-slate-200 bg-white"
+      >
+
+        <!-- User information -->
+        <div class="px-3 py-2">
+          <p class="truncate text-sm font-medium text-slate-800">
+            {{ displayName }}
+          </p>
+          <p class="truncate text-xs font-medium text-slate-500">
+            {{ user()?.email }}
+          </p>
+        </div>
+
+        <div class="border-t border-slate-200 py-1">
+          <button
+            type="button"
+            class="flex w-full items-center gap-2 px-3 py-1 text-sm font-medium text-slate-700"
+            (click)="goProfile()"
+          >
+            <svg lucideUser [size]="15"></svg>
+            Profile
+          </button>
+
+          <button
+            type="button"
+            class="flex w-full items-center gap-2 px-3 py-1 text-sm font-medium text-slate-700"
+            (click)="goSettings()"
+          >
+            <svg lucideSettings [size]="15"></svg>
+            Settings
+          </button>
+
+          <button
+            type="button"
+            class="flex w-full items-center gap-2 px-3 py-1 text-sm font-medium text-slate-700"
+            (click)="requestLogout()"
+          >
+            <svg lucideLogOut [size]="15"></svg>
+            Logout
+          </button>
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+  </div>
+</header>
+
+<app-modal
+  [open]="logoutOpen()"
+  title="Sign out"
+  confirmLabel="Logout"
+  confirmTone="danger"
+  (closed)="logoutOpen.set(false)"
+  (confirmed)="confirmLogout()"
+>
+  You will be signed out of the Reconiva admin console.
+</app-modal>

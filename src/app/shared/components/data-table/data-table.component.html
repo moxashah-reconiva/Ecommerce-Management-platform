@@ -1,0 +1,56 @@
+<div class="overflow-x-auto">
+  <table class="w-full text-left text-sm">
+    <thead>
+      <tr class="border-b border-slate-200">
+        @for (column of columns(); track column.key) {
+          <th scope="col" class="px-3 py-2 text-left align-middle text-sm font-medium text-slate-500">
+            {{ column.label }}
+          </th>
+        }
+        @if (showActions()) {
+          <th scope="col" class="px-3 py-2 text-left align-middle text-sm font-medium text-slate-500">
+            Action
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track $index) {
+        <tr class="border-b border-slate-200 last:border-b-0">
+          @for (column of columns(); track column.key) {
+            <td class="px-3 py-3 text-left align-middle text-sm font-medium text-slate-700">
+              @switch (column.type) {
+                @case ('status') {
+                  <app-status-badge [status]="asString(cellValue(row, column.key))" />
+                }
+                @case ('currency') {
+                  {{ asRupee(cellValue(row, column.key)) }}
+                }
+                @case ('date') {
+                  {{ asDate(cellValue(row, column.key)) | date: 'MMM d, y' }}
+                }
+                @default {
+                  {{ asString(cellValue(row, column.key)) }}
+                }
+              }
+            </td>
+          }
+          @if (showActions()) {
+            <td class="px-3 py-3 text-left align-middle">
+              <app-row-actions [viewHref]="viewHref(row)" />
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td
+            class="px-3 py-10 text-center text-sm font-medium text-slate-700"
+            [attr.colspan]="columns().length + (showActions() ? 1 : 0)"
+          >
+            {{ emptyMessage() }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

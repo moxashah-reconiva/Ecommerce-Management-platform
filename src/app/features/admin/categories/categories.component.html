@@ -1,0 +1,75 @@
+<div class="space-y-5">
+  <app-page-header title="Categories">
+    <button type="button" class="btn-primary" (click)="openAdd()">
+      <svg lucidePlus [size]="16"></svg>
+      Add category
+    </button>
+  </app-page-header>
+
+  <article class="rounded-lg border border-slate-200 bg-white p-5">
+    <app-filter-bar>
+      <app-search-field [ngModel]="query()" (ngModelChange)="onQuery($event)" />
+    </app-filter-bar>
+
+    @if (loading()) {
+      <app-loader />
+    } @else if (!filtered().length) {
+      <p class="py-10 text-center text-sm font-medium text-slate-700">No categories found.</p>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-200">
+              <th class="px-3 py-2 text-sm font-medium text-slate-500">Category</th>
+              <th class="px-3 py-2 text-sm font-medium text-slate-500">Products</th>
+              <th class="px-3 py-2 text-sm font-medium text-slate-500">Status</th>
+              <th class="px-3 py-2 text-sm font-medium text-slate-500">Created</th>
+              <th class="px-3 py-2 text-sm font-medium text-slate-500">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of rows(); track item.id) {
+              <tr class="border-b border-slate-200 last:border-b-0 ">
+                <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ item.name }}</td>
+                <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ item.products }}</td>
+                <td class="px-3 py-3">
+                  <app-toggle-switch [ngModel]="item.status" (ngModelChange)="toggleStatus(item, $event)" />
+                </td>
+                <td class="px-3 py-3 text-sm font-medium text-slate-700">{{ item.created | date: 'MMM d, y' }}</td>
+                <td class="px-3 py-3">
+                  <app-row-actions [showEdit]="true" [showDelete]="true" (edited)="openEdit(item)" (deleted)="removeId.set(item.id)" />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination [page]="page()" [pages]="pages()" [total]="filtered().length" [pageSize]="pageSize" (changed)="page.set($event)" />
+    }
+  </article>
+</div>
+
+@if (formOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <button type="button" class="absolute inset-0 bg-slate-900/40" (click)="formOpen.set(false)"></button>
+    <form class="relative w-full max-w-md space-y-4 rounded-lg border border-slate-200 bg-white p-5" [formGroup]="form" (ngSubmit)="save()">
+      <h2 class="text-base font-semibold text-slate-700">{{ editing() ? 'Edit category' : 'Add category' }}</h2>
+      <label class="block text-sm font-medium text-slate-700">
+        Name
+        <input formControlName="name" class="field-input mt-1" />
+      </label>
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-slate-700">Status</span>
+        <app-toggle-switch formControlName="status" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" class="btn-outline" (click)="formOpen.set(false)">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+}
+
+<app-modal [open]="removeId() !== null" title="Delete category" confirmLabel="Delete" confirmTone="danger" (closed)="removeId.set(null)" (confirmed)="confirmRemove()">
+  This category will be removed.
+</app-modal>

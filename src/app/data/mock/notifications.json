@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "title": "New order received",
+    "detail": "Neha Chauhan placed order RC-10482",
+    "time": "2 min ago",
+    "unread": true,
+    "kind": "order",
+    "link": "/admin/orders/RC-10482"
+  },
+  {
+    "id": 2,
+    "title": "Payment confirmed",
+    "detail": "₹15,490 received for RC-10482",
+    "time": "18 min ago",
+    "unread": true,
+    "kind": "payment",
+    "link": "/admin/orders/RC-10482"
+  },
+  {
+    "id": 3,
+    "title": "Low stock alert",
+    "detail": "Canvas Weekender is below 12 units",
+    "time": "1 hour ago",
+    "unread": true,
+    "kind": "stock",
+    "link": "/admin/products"
+  },
+  {
+    "id": 4,
+    "title": "New customer joined",
+    "detail": "Lakshmi Das created an account",
+    "time": "Yesterday",
+    "unread": false,
+    "kind": "customer",
+    "link": "/admin/customers"
+  },
+  {
+    "id": 5,
+    "title": "Review pending",
+    "detail": "Arjun Mehta left a review on Walnut Serving Board",
+    "time": "Yesterday",
+    "unread": false,
+    "kind": "review",
+    "link": "/admin/reviews"
+  }
+]

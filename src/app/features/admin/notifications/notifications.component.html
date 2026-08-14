@@ -1,0 +1,41 @@
+<div class="space-y-5">
+  <app-page-header title="Notifications">
+    @if (notices.unreadCount()) {
+      <button type="button" class="inline-flex items-center gap-0.5 text-sm font-medium text-slate-700" (click)="notices.markAllRead()">
+        Mark all read
+        <span class="relative ml-0.5 inline-block h-3.5 w-4 text-brand-600">
+          <svg lucideCheck class="absolute left-0 top-0" [size]="14"></svg>
+          <svg lucideCheck class="absolute left-1.5 top-0" [size]="14"></svg>
+        </span>
+      </button>
+    }
+  </app-page-header>
+
+  <article class="rounded-lg border border-slate-200 bg-white">
+    @if (!notices.items().length) {
+      <p class="py-10 text-center text-sm font-medium text-slate-700">No notifications.</p>
+    } @else {
+      <ul>
+        @for (item of notices.items(); track item.id) {
+          <li class="border-b border-slate-200 last:border-b-0">
+            <button type="button" class="flex w-full gap-2.5 px-5 py-3 text-left" (click)="openNotice(item.link, item.id)">
+              <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+                <svg [lucideIcon]="iconFor(item.kind)" [size]="14"></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-medium text-slate-700">{{ item.title }}</p>
+                <p class="truncate text-sm text-slate-500">{{ item.detail }}</p>
+                <p class="mt-0.5 text-sm text-slate-400">{{ item.time }}</p>
+              </div>
+              @if (item.unread) {
+                <span class="mt-1 shrink-0 text-brand-600">
+                  <svg lucideCheck [size]="14"></svg>
+                </span>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </article>
+</div>

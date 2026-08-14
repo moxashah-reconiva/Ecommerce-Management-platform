@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Home", "products": 2, "status": "Active", "created": "2026-03-12" },
+  { "id": 2, "name": "Office", "products": 2, "status": "Active", "created": "2026-03-18" },
+  { "id": 3, "name": "Kitchen", "products": 1, "status": "Active", "created": "2026-04-02" },
+  { "id": 4, "name": "Travel", "products": 1, "status": "Active", "created": "2026-05-09" },
+  { "id": 5, "name": "Seasonal", "products": 0, "status": "Inactive", "created": "2026-06-21" }
+]

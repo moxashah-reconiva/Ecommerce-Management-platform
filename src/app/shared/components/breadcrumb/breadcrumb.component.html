@@ -1,0 +1,16 @@
+@if (items().length) {
+  <nav aria-label="Breadcrumb" class="mb-3">
+    <ol class="flex flex-wrap items-center gap-1 text-sm font-medium text-slate-500">
+      @for (item of items(); track item.url; let last = $last) {
+        <li class="flex items-center gap-1">
+          @if (!last) {
+            <a [routerLink]="item.url" class="text-slate-700">{{ item.label }}</a>
+            <span class="px-1 text-slate-300" aria-hidden="true">/</span>
+          } @else {
+            <span class="text-slate-900">{{ item.label }}</span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+}

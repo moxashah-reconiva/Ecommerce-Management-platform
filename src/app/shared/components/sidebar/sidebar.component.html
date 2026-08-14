@@ -1,0 +1,133 @@
+@if (mobileOpen()) {
+  <button
+    type="button"
+    class="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+    aria-label="Close sidebar"
+    (click)="closed.emit()"
+  ></button>
+}
+
+<aside
+  class="relative z-40 flex h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white transition-[width,transform] duration-300 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 lg:sticky lg:top-0"
+  [ngClass]="{
+    '-translate-x-full lg:translate-x-0': !mobileOpen(),
+    'translate-x-0': mobileOpen(),
+    'lg:w-[76px]': collapsed(),
+    'lg:w-64': !collapsed(),
+  }"
+>
+  <div
+    class="flex h-16 shrink-0 items-center border-b border-slate-200 px-4"
+    [class.lg:justify-center]="collapsed()"
+    [class.lg:px-0]="collapsed()"
+  >
+    <app-logo size="sm" [showName]="!collapsed()" />
+  </div>
+
+  <nav class="flex-1 space-y-3 overflow-y-auto px-3 py-3">
+    @for (group of groups; track group.title) {
+      <div>
+        <button
+          type="button"
+          class="mb-1 flex w-full items-center justify-between px-3 text-sm font-medium text-slate-400"
+          [class.lg:hidden]="collapsed()"
+          (click)="toggleGroup(group.title)"
+        >
+          <span>{{ group.title }}</span>
+          <svg
+            lucideChevronDown
+            class="transition-transform"
+            [class.rotate-180]="!isGroupOpen(group.title)"
+            [size]="14"
+          ></svg>
+        </button>
+
+        @if (isGroupOpen(group.title) || collapsed()) {
+          <div class="space-y-1">
+            @for (item of group.items; track item.label) {
+              @if (item.enabled && item.route) {
+                <a
+                  [routerLink]="item.route"
+                  class="nav-link"
+                  [class.nav-link-active]="isActive(item.route, item.label === 'Dashboard')"
+                  [class.lg:justify-center]="collapsed()"
+                  [title]="item.label"
+                  (click)="onNav(item.route)"
+                >
+                  <svg [lucideIcon]="item.icon" class="shrink-0" [size]="18"></svg>
+                  <span class="truncate" [class.lg:hidden]="collapsed()">{{ item.label }}</span>
+                </a>
+              } @else {
+                <div
+                  class="nav-link cursor-default"
+                  [class.lg:justify-center]="collapsed()"
+                  [title]="item.label"
+                >
+                  <svg [lucideIcon]="item.icon" class="shrink-0 text-slate-500" [size]="18"></svg>
+                  <span class="truncate" [class.lg:hidden]="collapsed()">{{ item.label }}</span>
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+    }
+  </nav>
+
+  <div class="mt-auto shrink-0 border-t border-slate-200">
+    <div
+      class="flex items-center gap-3 px-4 py-3"
+      [class.lg:justify-center]="collapsed()"
+      [class.lg:px-2]="collapsed()"
+    >
+      <a
+        routerLink="/admin/profile"
+        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold tracking-[-0.04em] text-white"
+        title="Profile"
+        (click)="closed.emit()"
+      >
+        {{ initials() }}
+      </a>
+
+      @if (!collapsed()) {
+        <a routerLink="/admin/profile" class="min-w-0 flex-1" (click)="closed.emit()">
+          <p class="truncate text-sm font-medium text-slate-700">{{ displayName }}</p>
+          <p class="truncate text-xs font-medium text-slate-500">{{ displayRole }}</p>
+        </a>
+       
+        <button
+          type="button"
+          class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-brand-100 hover:text-brand-800"
+          aria-label="Logout"
+          (click)="requestLogout()"
+        >
+          <svg lucideLogOut [size]="16"></svg>
+        </button>
+      }
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="absolute top-8 -right-3 z-20 hidden h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:bg-brand-100 hover:text-brand-800 lg:flex"
+    [attr.aria-label]="collapsed() ? 'Open sidebar' : 'Close sidebar'"
+    (click)="toggle.emit()"
+  >
+    @if (collapsed()) {
+      <svg lucideChevronRight [size]="14"></svg>
+    } @else {
+      <svg lucideChevronLeft [size]="14"></svg>
+    }
+  </button>
+</aside>
+
+<app-modal
+  [open]="logoutOpen()"
+  title="Sign out"
+  confirmLabel="Logout"
+  confirmTone="danger"
+  (closed)="logoutOpen.set(false)"
+  (confirmed)="confirmLogout()"
+>
+  You will be signed out of the Reconiva admin console.
+</app-modal>

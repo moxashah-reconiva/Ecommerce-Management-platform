@@ -1,0 +1,64 @@
+<div class="space-y-5">
+  <div class="flex items-center justify-between gap-3">
+    <h1 class="text-xl font-semibold text-slate-900">{{ isEdit ? 'Edit product' : 'Add product' }}</h1>
+    <a routerLink="/admin/products" class="text-sm font-medium text-slate-700 hover:text-brand-800">Back</a>
+  </div>
+
+  <article class="rounded-lg border border-slate-200 bg-white p-5">
+    @if (loading()) {
+      <app-loader />
+    } @else {
+      <form class="grid grid-cols-1 gap-4 md:grid-cols-2" [formGroup]="form" (ngSubmit)="submit()">
+        <label class="text-sm font-medium text-slate-700">
+          Product name
+          <input formControlName="name" class="field-input mt-1" />
+        </label>
+        <label class="text-sm font-medium text-slate-700">
+          SKU
+          <input formControlName="sku" class="field-input mt-1" />
+        </label>
+        <label class="md:col-span-2 text-sm font-medium text-slate-700">
+          Description
+          <textarea formControlName="description" rows="3" class="field-input mt-1"></textarea>
+        </label>
+        <label class="text-sm font-medium text-slate-700">
+          Price
+          <input type="number" formControlName="price" class="field-input mt-1" />
+        </label>
+        <label class="text-sm font-medium text-slate-700">
+          Discount %
+          <input type="number" formControlName="discount" class="field-input mt-1" />
+        </label>
+        <label class="text-sm font-medium text-slate-700">
+          Category
+          <app-select-field class="mt-1 block" formControlName="category" [options]="categoryOptions" [wide]="true" />
+        </label>
+        <label class="text-sm font-medium text-slate-700">
+          Brand
+          <input formControlName="brand" class="field-input mt-1" />
+        </label>
+        <label class="text-sm font-medium text-slate-700">
+          Stock
+          <input type="number" formControlName="stock" class="field-input mt-1" />
+        </label>
+        <label class="md:col-span-2 text-sm font-medium text-slate-700">
+          Image
+          <input formControlName="image" class="field-input mt-1" placeholder="Image URL" />
+        </label>
+        <div class="flex items-center gap-3 md:col-span-2">
+          <span class="shrink-0 text-sm font-medium text-slate-700">Status</span>
+          <app-toggle-switch class="inline-flex shrink-0" formControlName="status" />
+        </div>
+        <div class="md:col-span-2">
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="saving()"
+          >
+            {{ saving() ? 'Saving...' : 'Save' }}
+          </button>
+        </div>
+      </form>
+    }
+  </article>
+</div>

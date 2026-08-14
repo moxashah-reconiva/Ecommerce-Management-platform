@@ -1,0 +1,27 @@
+<div class="space-y-5">
+  <app-page-header title="Settings" />
+
+  <article class="rounded-lg border border-slate-200 bg-white p-5">
+    <form class="max-w-xl space-y-3" [formGroup]="form" (ngSubmit)="save()">
+      <label class="block text-sm font-medium text-slate-700">Store name
+        <input formControlName="storeName" class="field-input mt-1" />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Email
+        <input formControlName="email" class="field-input mt-1" />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Phone
+        <input formControlName="phone" class="field-input mt-1" />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Currency
+        <app-select-field class="mt-1 block" formControlName="currency" [options]="currencyOptions" [wide]="true" />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Tax %
+        <input type="number" formControlName="tax" class="field-input mt-1" />
+      </label>
+      <label class="block text-sm font-medium text-slate-700">Default shipping
+        <input type="number" formControlName="shipping" class="field-input mt-1" />
+      </label>
+      <button type="submit" class="btn-primary">Save</button>
+    </form>
+  </article>
+</div>

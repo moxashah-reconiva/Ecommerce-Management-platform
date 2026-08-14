@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "code": "RC10",
+    "type": "Percent",
+    "value": 10,
+    "minOrder": 2000,
+    "expiry": "2026-12-31",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "code": "WELCOME500",
+    "type": "Flat",
+    "value": 500,
+    "minOrder": 3999,
+    "expiry": "2026-09-30",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "code": "FESTIVE20",
+    "type": "Percent",
+    "value": 20,
+    "minOrder": 5000,
+    "expiry": "2026-11-15",
+    "status": "Inactive"
+  },
+  {
+    "id": 4,
+    "code": "FREESHIP",
+    "type": "Flat",
+    "value": 120,
+    "minOrder": 1499,
+    "expiry": "2026-08-31",
+    "status": "Active"
+  }
+]

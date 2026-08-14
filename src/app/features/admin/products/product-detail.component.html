@@ -1,0 +1,50 @@
+<div class="space-y-5">
+  <div class="flex items-center justify-between gap-3">
+    <h1 class="text-xl font-semibold text-slate-900">Product details</h1>
+    <a routerLink="/admin/products" class="text-sm font-medium text-slate-700 hover:text-brand-800">Back</a>
+  </div>
+
+  <article class="rounded-lg border border-slate-200 bg-white p-5">
+    @if (loading()) {
+      <app-loader />
+    } @else if (!item()) {
+      <p class="text-sm font-medium text-slate-700">Product not found.</p>
+    } @else {
+      <div class="flex items-start gap-4">
+        <app-thumb [src]="item()!.image" [name]="item()!.name" size="md" />
+        <div class="space-y-2">
+          <p class="text-base font-semibold text-slate-900">{{ item()!.name }}</p>
+          <p class="text-sm font-medium text-slate-700">{{ item()!.description }}</p>
+          <p class="text-sm font-medium text-slate-500">SKU {{ item()!.sku }}</p>
+          <p class="text-sm font-medium text-slate-700">{{ rupee(item()!.price) }} · {{ item()!.discount }}% off</p>
+          <p class="text-sm font-medium text-slate-700">{{ item()!.category }} · {{ item()!.brand }}</p>
+          <p class="text-sm font-medium text-slate-700">Stock {{ item()!.stock }}</p>
+          <app-star-rating [value]="item()!.rating" />
+          <app-status-badge [status]="item()!.status" />
+          <div>
+            <a [routerLink]="['/admin/products', item()!.id, 'edit']" class="text-sm font-medium text-slate-700 hover:text-brand-800">Edit</a>
+          </div>
+        </div>
+      </div>
+    }
+  </article>
+
+  @if (!loading() && item()) {
+    <article class="rounded-lg border border-slate-200 bg-white p-5">
+      <h2 class="mb-3 text-base font-semibold text-slate-900">Reviews</h2>
+      @if (!reviews().length) {
+        <p class="text-sm font-medium text-slate-700">No reviews yet.</p>
+      } @else {
+        <ul class="space-y-3">
+          @for (review of reviews(); track review.id) {
+            <li class="border-b border-slate-200 pb-3 last:border-b-0 last:pb-0">
+              <p class="text-sm font-medium text-slate-700">{{ review.customer }}</p>
+              <app-star-rating [value]="review.rating" />
+              <p class="mt-1 text-sm font-medium text-slate-700">{{ review.review }}</p>
+            </li>
+          }
+        </ul>
+      }
+    </article>
+  }
+</div>

@@ -1,0 +1,287 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #f8faf9;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.btn-primary,
+.btn-outline,
+.btn-danger {
+  display: inline-flex;
+  height: 2.25rem;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background-color: var(--color-brand-600);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-700);
+}
+
+.btn-outline {
+  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  color: #334155;
+}
+
+.btn-danger {
+  background-color: #e11d48;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background-color: #be123c;
+}
+
+.btn-primary:disabled,
+.btn-outline:disabled,
+.btn-danger:disabled {
+  opacity: 0.5;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.nav-link:hover:not(.nav-link-active) {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+.nav-link-active {
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-800);
+}
+
+.icon-btn {
+  display: inline-flex;
+  height: 1.375rem;
+  width: 1.375rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #64748b;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-brand-100);
+  color: var(--color-brand-800);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+}
+
+.field-input {
+  height: 2.25rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--color-brand-400);
+}
+
+textarea.field-input {
+  height: auto;
+  min-height: 5rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.toggle-knob {
+  transition: transform 0.2s ease;
+}
+
+.toast-in {
+  animation: toast-in 0.35s ease both;
+}
+
+.toast-out {
+  animation: toast-out 0.32s ease both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-2.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+}
+
+.auth-panel {
+  background-color: #eef6f4;
+  background-image: radial-gradient(circle at 1px 1px, rgb(13 148 136 / 0.16) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.chart-line {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: chart-draw 1.4s ease forwards;
+}
+
+.spark-line {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: chart-draw 1s ease forwards;
+}
+
+.chart-area {
+  opacity: 0;
+  animation: chart-fill 0.9s ease 0.45s forwards;
+}
+
+.bar-grow {
+  transform-origin: bottom;
+  animation: bar-grow 0.75s ease both;
+}
+
+.bar-fill {
+  transform-origin: left;
+  animation: bar-fill 0.8s ease both;
+}
+
+.donut-ring {
+  animation: donut-draw 1s ease forwards;
+}
+
+.chart-dot {
+  opacity: 0;
+  animation: chart-dot 0.35s ease forwards;
+}
+
+@keyframes chart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chart-fill {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes donut-draw {
+  from {
+    stroke-dashoffset: var(--donut-c);
+  }
+}
+
+@keyframes chart-dot {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line,
+  .spark-line,
+  .chart-area,
+  .bar-grow,
+  .bar-fill,
+  .donut-ring,
+  .chart-dot,
+  .toast-in,
+  .toast-out,
+  .toggle-knob {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+    transform: none;
+    transition: none;
+  }
+}

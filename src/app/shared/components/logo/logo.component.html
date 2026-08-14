@@ -1,0 +1,37 @@
+<div class="flex items-center gap-3">
+  <div
+    class="flex shrink-0 items-center justify-center rounded-full bg-brand-600 text-xs font-bold tracking-[-0.04em] text-white"
+    [class.h-8]="size() === 'sm'"
+    [class.w-8]="size() === 'sm'"
+    [class.h-10]="size() === 'md'"
+    [class.w-10]="size() === 'md'"
+    [class.h-12]="size() === 'lg'"
+    [class.w-12]="size() === 'lg'"
+    [class.text-sm]="size() === 'md'"
+    [class.text-base]="size() === 'lg'"
+    aria-hidden="true"
+  >
+    RC
+  </div>
+
+  @if (showName()) {
+    <div class="min-w-0 leading-tight">
+      <p
+        class="truncate text-sm font-medium"
+        [class.text-white]="variant() === 'light'"
+        [class.text-slate-700]="variant() === 'dark'"
+      >
+        Reconiva
+      </p>
+      @if (showTagline()) {
+        <p
+          class="mt-0.5 text-sm font-medium"
+          [class.text-white/70]="variant() === 'light'"
+          [class.text-slate-700]="variant() === 'dark'"
+        >
+          Admin
+        </p>
+      }
+    </div>
+  }
+</div>
